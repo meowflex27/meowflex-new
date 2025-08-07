@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MovieBox Fetcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🎬 MovieBox Fetcher</h1>
+
+    <div class="form">
+      <h2>Fetch Movie</h2>
+      <input type="text" id="movieId" placeholder="Enter TMDb Movie ID" />
+      <button onclick="fetchMovie()">Get Movie Info</button>
+    </div>
+
+    <div class="form">
+      <h2>Fetch TV Show</h2>
+      <input type="text" id="tvId" placeholder="TMDb TV ID" />
+      <input type="number" id="season" placeholder="Season #" />
+      <input type="number" id="episode" placeholder="Episode #" />
+      <button onclick="fetchTV()">Get TV Info</button>
+    </div>
+
+    <pre id="output">Results will appear here...</pre>
+  </div>
+
+  <script>
+    async function fetchMovie() {
+      const movieId = document.getElementById('movieId').value;
+      const res = await fetch(`/movie/${movieId}`);
+      const data = await res.json();
+      document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function fetchTV() {
+      const tvId = document.getElementById('tvId').value;
+      const season = document.getElementById('season').value;
+      const episode = document.getElementById('episode').value;
+      const res = await fetch(`/tv/${tvId}/${season}/${episode}`);
+      const data = await res.json();
+      document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
